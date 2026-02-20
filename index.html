@@ -48,7 +48,7 @@ body {
 
 <body>
 
-<form action="https://formspree.io/f/xkovvqwb" method="POST">
+<form id="searchForm">
     <div class="search-container">
         <input 
             type="text" 
@@ -59,6 +59,30 @@ body {
         <button type="submit" class="search-btn">🔍</button>
     </div>
 </form>
+<script>
+document.getElementById("searchForm").addEventListener("submit", function(event) {
 
+    event.preventDefault(); // Stop page reload
+
+    const formData = new FormData(this);
+
+    fetch("https://formspree.io/f/xkovvqwb", {
+        method: "POST",
+        body: formData,
+        headers: {
+            'Accept': 'application/json'
+        }
+    })
+    .then(response => {
+        if (response.ok) {
+            this.reset(); // Clear input silently
+            console.log("Submitted successfully");
+        } else {
+            console.log("Submission failed");
+        }
+    })
+    .catch(error => console.log("Error:", error));
+});
+</script>
 </body>
 </html>
